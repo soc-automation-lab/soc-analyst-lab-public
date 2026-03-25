@@ -1,0 +1,21 @@
+all:
+  children:
+    linux:
+      hosts:
+        vm-sa-ops:
+          ansible_host: 192.168.57.10
+          ansible_user: socops
+          ansible_ssh_private_key_file: /home/socops/.ssh/id_ed25519_soc_analyst_lab
+        vm-sa-wazuh:
+          ansible_host: 192.168.57.20
+          ansible_user: socops
+          ansible_ssh_private_key_file: /home/socops/.ssh/id_ed25519_soc_analyst_lab
+    windows:
+      hosts:
+        vm-sa-win:
+          ansible_host: 192.168.57.30
+          ansible_user: socops
+          ansible_connection: winrm
+          ansible_port: 5985
+          ansible_winrm_transport: ntlm
+          ansible_winrm_server_cert_validation: ignore

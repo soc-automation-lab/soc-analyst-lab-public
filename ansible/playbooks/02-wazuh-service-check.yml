@@ -1,0 +1,26 @@
+---
+- name: Wazuh service baseline check
+  hosts: vm-sa-wazuh
+  gather_facts: false
+  tasks:
+    - name: Collect wazuh-manager status
+      ansible.builtin.command: systemctl is-active wazuh-manager
+      register: wazuh_manager_status
+      changed_when: false
+
+    - name: Collect wazuh-indexer status
+      ansible.builtin.command: systemctl is-active wazuh-indexer
+      register: wazuh_indexer_status
+      changed_when: false
+
+    - name: Collect wazuh-dashboard status
+      ansible.builtin.command: systemctl is-active wazuh-dashboard
+      register: wazuh_dashboard_status
+      changed_when: false
+
+    - name: Show summarized status
+      ansible.builtin.debug:
+        msg:
+          - "wazuh-manager: {{ wazuh_manager_status.stdout }}"
+          - "wazuh-indexer: {{ wazuh_indexer_status.stdout }}"
+          - "wazuh-dashboard: {{ wazuh_dashboard_status.stdout }}"
